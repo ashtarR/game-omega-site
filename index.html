@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omega Games - Tactical RPG Meets Soccer</title>
+    
+    <!-- Google Fonts: Russo One (Headings) & Chakra Petch (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Chakra Petch"', 'sans-serif'],
+                        display: ['"Russo One"', 'sans-serif'],
+                    },
+                    colors: {
+                        omega: {
+                            dark: '#0a0a0a',      // 深色背景
+                            surface: '#171717',   // 卡片背景
+                            green: '#00ff88',     // 草皮绿 (强调色)
+                            blue: '#00f3ff',      // 霓虹蓝 (强调色)
+                            gray: '#262626',      // 边框/占位符
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%)",
+                        'grid-pattern': "linear-gradient(to right, #262626 1px, transparent 1px), linear-gradient(to bottom, #262626 1px, transparent 1px)",
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 10px #00ff88, 0 0 20px #00ff88' },
+                            '50%': { boxShadow: '0 0 20px #00ff88, 0 0 30px #00ff88' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-glow {
+                text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            }
+            .text-glow-blue {
+                text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            }
+            .bg-grid {
+                background-size: 40px 40px;
+                mask-image: linear-gradient(to bottom, transparent, 10%, black, 90%, transparent);
+            }
+        }
+    </style>
+</head>
+<body class="bg-omega-dark text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-omega-green selection:text-omega-dark">
+
+    <!-- 
+        HERO SECTION (首屏)
+        背景：使用深色径向渐变 + 网格纹理模拟战术板/赛博空间
+    -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <!-- Background Grid Effect -->
+        <div class="absolute inset-0 bg-grid-pattern bg-grid opacity-20 pointer-events-none"></div>
+        
+        <!-- Background Glows -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-omega-green/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-omega-blue/10 rounded-full blur-3xl -z-10 animate-pulse delay-1000"></div>
+
+        <div class="max-w-5xl mx-auto z-10 space-y-8">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-omega-green/30 bg-omega-green/10 backdrop-blur-sm animate-float">
+                <span class="w-2 h-2 rounded-full bg-omega-green animate-pulse"></span>
+                <span class="text-omega-green text-sm font-bold tracking-wider uppercase">Alpha Testing Soon</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-tight">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Tactical RPG</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-omega-green to-omega-blue text-glow">Meets Soccer</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto font-light">
+                Build your dream team. Conquer the pitch. <br class="hidden md:block" />
+                The first <span class="text-omega-blue font-semibold">Roguelike Soccer Simulator</span>.
+            </p>
+
+            <!-- CTA Button -->
+            <div class="pt-8">
+                <button class="group relative px-8 py-4 bg-omega-green text-omega-dark font-display font-bold text-xl uppercase tracking-wider clip-path-polygon transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(0,255,136,0.6)]">
+                    <span class="relative z-10 flex items-center gap-3">
+                        Join Beta Waitlist
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                    <!-- Button Glow Effect -->
+                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                </button>
+                <p class="mt-4 text-sm text-gray-500">Limited spots available for first wave.</p>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-gray-500">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- 
+        FEATURES GRID (特性网格)
+        3列布局，展示游戏核心机制
+    -->
+    <section class="py-24 px-4 bg-omega-dark relative">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-4xl md:text-5xl text-center mb-16 uppercase">
+                Game <span class="text-omega-blue">Features</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1: Magic Skills -->
+                <div class="group p-8 rounded-2xl bg-omega-surface border border-omega-gray hover:border-omega-green/50 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-xl bg-omega-green/10 flex items-center justify-center mb-6 text-omega-green group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-fire-flame-curved text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 group-hover:text-omega-green transition-colors">Magic Skills</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Forget normal passes. Cast fireballs to burn defenders and freeze spells to stop strikers dead in their tracks.
+                    </p>
+                </div>
+
+                <!-- Feature 2: Deck Building -->
+                <div class="group p-8 rounded-2xl bg-omega-surface border border-omega-gray hover:border-omega-blue/50 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-xl bg-omega-blue/10 flex items-center justify-center mb-6 text-omega-blue group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-layer-group text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 group-hover:text-omega-blue transition-colors">Deck Building</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Draft players, collect tactic cards, and build unbeatable combos. Roguelike mechanics mean every match is unique.
+                    </p>
+                </div>
+
+                <!-- Feature 3: Physics Chaos -->
+                <div class="group p-8 rounded-2xl bg-omega-surface border border-omega-gray hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6 text-purple-500 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-trophy text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 group-hover:text-purple-500 transition-colors">Physics Chaos</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Powered by a real-time physics engine. Ball bounces, player collisions, and weather effects create emergent chaos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        GALLERY (画廊)
+        2x2 网格展示游戏截图
+    -->
+    <section class="py-24 px-4 bg-[#0d0d0d]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl uppercase mb-2">Gameplay</h2>
+                    <p class="text-gray-400">See the chaos in action.</p>
+                </div>
+                <button class="hidden md:flex items-center gap-2 text-omega-green hover:text-white transition-colors">
+                    View all media <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Placeholder 1 -->
+                <div class="group relative aspect-video bg-omega-surface rounded-xl overflow-hidden border border-omega-gray hover:border-omega-green transition-all duration-300 cursor-pointer">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fa-regular fa-image text-4xl text-gray-600 group-hover:text-omega-green transition-colors"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="font-display text-lg">Boss Fight: The Goalkeeper Golem</p>
+                    </div>
+                </div>
+
+                <!-- Placeholder 2 -->
+                <div class="group relative aspect-video bg-omega-surface rounded-xl overflow-hidden border border-omega-gray hover:border-omega-green transition-all duration-300 cursor-pointer">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fa-regular fa-image text-4xl text-gray-600 group-hover:text-omega-green transition-colors"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="font-display text-lg">Tactical Board View</p>
+                    </div>
+                </div>
+
+                <!-- Placeholder 3 -->
+                <div class="group relative aspect-video bg-omega-surface rounded-xl overflow-hidden border border-omega-gray hover:border-omega-green transition-all duration-300 cursor-pointer">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fa-regular fa-image text-4xl text-gray-600 group-hover:text-omega-green transition-colors"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="font-display text-lg">Inventory & Skill Tree</p>
+                    </div>
+                </div>
+
+                <!-- Placeholder 4 -->
+                <div class="group relative aspect-video bg-omega-surface rounded-xl overflow-hidden border border-omega-gray hover:border-omega-green transition-all duration-300 cursor-pointer">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fa-regular fa-image text-4xl text-gray-600 group-hover:text-omega-green transition-colors"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="font-display text-lg">Multiplayer Match</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="md:hidden w-full mt-8 py-4 border border-omega-gray rounded-lg text-gray-400 hover:text-white hover:border-white transition-colors">
+                View all media
+            </button>
+        </div>
+    </section>
+
+    <!-- 
+        NEWSLETTER FORM (转化区)
+        最重要的部分，底部大CTA
+    -->
+    <section class="py-32 px-4 relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute inset-0 bg-omega-green/5"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-omega-green/20 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <h2 class="font-display text-4xl md:text-6xl uppercase mb-6">
+                Ready to <span class="text-omega-green text-glow">Play?</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-10">
+                Get notified when we launch and receive an exclusive "Cyber-Striker" skin.
+            </p>
+
+            <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto" onsubmit="event.preventDefault(); alert('Thanks for subscribing! Welcome to Omega Games.');">
+                <div class="flex-1 relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <input type="email" placeholder="Enter your email" required 
+                        class="w-full pl-11 pr-4 py-4 bg-omega-surface border border-omega-gray rounded-lg text-white focus:outline-none focus:border-omega-green focus:ring-1 focus:ring-omega-green transition-all placeholder:text-gray-600">
+                </div>
+                <button type="submit" class="px-8 py-4 bg-omega-green text-omega-dark font-display font-bold uppercase rounded-lg hover:bg-white transition-colors hover:shadow-[0_0_20px_rgba(0,255,136,0.4)] whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="mt-4 text-xs text-gray-500">No spam. Only game updates.</p>
+        </div>
+    </section>
+
+    <!-- 
+        FOOTER (页脚)
+    -->
+    <footer class="py-12 px-4 border-t border-omega-gray bg-omega-dark text-center">
+        <div class="max-w-7xl mx-auto flex flex-col items-center gap-6">
+            <div class="flex gap-6 text-2xl text-gray-400">
+                <a href="#" class="hover:text-omega-green transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="hover:text-omega-blue transition-colors"><i class="fa-brands fa-discord"></i></a>
+                <a href="#" class="hover:text-purple-500 transition-colors"><i class="fa-brands fa-twitch"></i></a>
+                <a href="#" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            
+            <div class="text-sm text-gray-600 font-mono">
+                <p>&copy; 2026 Game Omega. All rights reserved.</p>
+                <div class="mt-2 flex justify-center gap-4">
+                    <a href="#" class="hover:text-gray-400">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-gray-400">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
